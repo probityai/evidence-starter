@@ -16,5 +16,5 @@ released = false
 [family]
 "pypi:agent-evidence-verify" = "0.12.0"
 "pypi:agent-evidence-observer" = "0.2.0"
-"pypi:agent-evidence-vectors" = "0.39.0"
+"pypi:agent-evidence-vectors" = "0.40.0"
 "action:agent-evidence-vectors" = "0.40.0"
