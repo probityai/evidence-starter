@@ -7,13 +7,13 @@ license = "Apache-2.0"
 requires-python = ">=3.12"
 dependencies = [
     "agent-evidence-observer==0.2.0",
-    "agent-evidence-vectors==0.37.1",
-    "agent-evidence-verify==0.8.0",
+    "agent-evidence-vectors==0.39.0",
+    "agent-evidence-verify==0.11.0",
     "cryptography==50.0.2",
 ]
 
 [project.optional-dependencies]
-test = ["pytest==9.2.0", "pyyaml==6.0.3"]
+test = ["pytest==9.2.0", "pyyaml==6.0.4"]
 
 [project.scripts]
 evidence-starter = "evidence_starter.demo:main"
