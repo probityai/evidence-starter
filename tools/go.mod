@@ -5,8 +5,8 @@
 // tests/test_pins.py fails when they differ.
 module evidence-starter/tools
 
-go 1.24
+go 1.25.0
 
 tool github.com/probityai/agent-evidence-vectors/cmd/aee-verify
 
-require github.com/probityai/agent-evidence-vectors v0.39.0 // indirect
+require github.com/probityai/agent-evidence-vectors v0.41.0 // indirect

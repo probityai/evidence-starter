@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: uv.lock matches pyproject.toml
         run: uv lock --check
       - name: Install exactly the locked versions
@@ -74,7 +74,7 @@ jobs:
       - name: Build the reference verifier pinned in tools/go.mod
         run: go build -C tools -o "$GITHUB_WORKSPACE/aee-verify" github.com/probityai/agent-evidence-vectors/cmd/aee-verify
       - name: Replay the conformance corpus against it
-        uses: probityai/agent-evidence-vectors@87eae0bddf217e242c1d85c25c6271c5725f819f # v0.39.0
+        uses: probityai/agent-evidence-vectors@8089b1e6b0206152ed2cacd9cc17bb10807a588d # v0.41.0
         with:
           verifier: ./aee-verify -validity-only -json
 
