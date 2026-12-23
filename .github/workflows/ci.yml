@@ -62,6 +62,14 @@ jobs:
           grep -q '^decision: supported ' "$RUNNER_TEMP/out.txt"
       - name: The tests pass on the locked set
         run: uv run --locked --no-sync python -m pytest -q
+      - name: Replay approval-binding and uncertain-effect reference cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          for corpus in vectors-approval-binding vectors-uncertain-effect; do
+            uv run --locked --no-sync agent-evidence-vectors \
+              --corpus "$corpus" --report "$RUNNER_TEMP/$corpus.json"
+          done
 
   vectors:
     runs-on: ubuntu-latest
