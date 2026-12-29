@@ -1,4 +1,6 @@
+import shutil
 import subprocess
+import sysconfig
 from pathlib import Path
 
 import pytest
@@ -24,3 +26,22 @@ def test_tampered_history_is_refused(tmp_path: Path) -> None:
     with pytest.raises(subprocess.CalledProcessError) as refused:
         verify(case, policy)
     assert refused.value.returncode == 2  # invalid evidence: no verdict at all
+
+
+@pytest.mark.parametrize(
+    ("claim", "exit_code", "verdict"),
+    [
+        ("true", 0, "supported (assertion_matches_authenticated_history)"),
+        ("false", 1, "contradicted (assertion_differs_from_authenticated_history)"),
+    ],
+)
+def test_installed_command(tmp_path: Path, claim: str, exit_code: int, verdict: str) -> None:
+    """Check the installed executable, including the negative example's exit status."""
+    command = shutil.which("evidence-starter", path=sysconfig.get_path("scripts"))
+    assert command is not None, "the installed evidence-starter executable is missing"
+    run = tmp_path / "fresh run"
+    result = subprocess.run(
+        [command, str(run), "--claim", claim], capture_output=True, text=True, check=False
+    )
+    assert result.returncode == exit_code, result.stderr
+    assert f"decision: {verdict}" in result.stdout.splitlines()
