@@ -56,3 +56,12 @@ def test_python_verifier_is_pinned_exactly_and_dependabot_watches_it() -> None:
     # in ci.yml stays green on a bump; a pip entry would leave uv.lock behind.
     assert "uv" in ecosystems
     assert "pip" not in ecosystems
+
+
+def test_readme_links_to_the_installed_verifier() -> None:
+    """A successful install cannot tell us that a link still names the old package."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    repo = "https://github.com/probityai/probity"
+    assert f"]({repo}/tree/main/packages/agent-evidence-verify)" in readme
+    assert f"]({repo}/blob/main/packages/agent-evidence-verify/docs/brokered-file-write.md)" in readme
+    assert "/packages/probity-verify" not in readme
