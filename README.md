@@ -22,7 +22,7 @@ retained /work/result.txt in run
 decision: supported (assertion_matches_authenticated_history)
 ```
 
-[`demo.py`](src/evidence_starter/demo.py) is the consumer half of agent evidence. The template keeps one retained record under [`retained/`](src/evidence_starter/retained): a signed history, a witness ledger and head, a sealed packet, and the two public keys a consumer pins. The demo copies those bytes into `run/`, writes a report about the write and a policy of your own, and [agent-evidence-verify](https://github.com/probityai/probity/tree/main/packages/probity-verify) decides from the retained bytes alone whether the report holds. Run `.venv/bin/evidence-starter run-false --claim false` (the argument is the new directory it writes, so it must not exist yet) and the same evidence gives `contradicted`; change a byte of `run/history.jsonl` and the verifier refuses with exit 2. [agent-evidence-observer](https://github.com/probityai/probity/tree/main/packages/agent-evidence-observer) checks the same record offline. `.venv/bin/python -m pytest` checks all three.
+[`demo.py`](src/evidence_starter/demo.py) is the consumer half of agent evidence. The template keeps one retained record under [`retained/`](src/evidence_starter/retained): a signed history, a witness ledger and head, a sealed packet, and the two public keys a consumer pins. The demo copies those bytes into `run/`, writes a report about the write and a policy of your own, and [agent-evidence-verify](https://github.com/probityai/probity/tree/main/packages/agent-evidence-verify) decides from the retained bytes alone whether the report holds. Run `.venv/bin/evidence-starter run-false --claim false` (the argument is the new directory it writes, so it must not exist yet) and the same evidence gives `contradicted` with exit 1. Change a byte of `run/history.jsonl` and the verifier refuses with exit 2. [agent-evidence-observer](https://github.com/probityai/probity/tree/main/packages/agent-evidence-observer) checks the same record offline. `.venv/bin/python -m pytest` checks all three.
 
 ## What CI runs
 
@@ -43,7 +43,7 @@ Version 0.1.0. The packages are pinned in [`pyproject.toml`](pyproject.toml), th
 | page | read it for |
 | --- | --- |
 | [Observer docs](https://github.com/probityai/probity/blob/main/packages/agent-evidence-observer/docs/README.md) | retained broker packets, workloads and the witness ledger |
-| [Brokered file write check](https://github.com/probityai/probity/blob/main/packages/probity-verify/docs/brokered-file-write.md) | every field of the report, case and policy this example writes |
+| [Brokered file write check](https://github.com/probityai/probity/blob/main/packages/agent-evidence-verify/docs/brokered-file-write.md) | every field of the report, case and policy this example writes |
 | [Vectors CI guide](https://github.com/probityai/agent-evidence-vectors/blob/main/docs/guides/runner.md) | Action inputs, outputs and how to read the report |
 | [Verifier contract](https://github.com/probityai/agent-evidence-vectors/blob/main/docs/reference/verifier-contract.md) | what your verifier must print for the corpus |
 | [Evaluation claim example](examples/evaluation_claim/README.md) | turn an expectation table and a run into a signed claim record |
